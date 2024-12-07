@@ -34,7 +34,7 @@ class Coder:
         output += '*' * self.stars
         return output
 
-year = '2021'
+year = '2024'
 if len(sys.argv) >= 2:
     year = sys.argv[1]
 with open('{}_jsonData.json'.format(year)) as jsonDataFile:
@@ -43,7 +43,9 @@ with open('{}_jsonData.json'.format(year)) as jsonDataFile:
     members = data['members']
     coders = []
     starList = []
+    fullStarScore = 0
     for member in members:
+        fullStarScore += 1
         if(members[member]['local_score'] > 0):
             c = Coder(members[member]['name'], members[member]['local_score'], members[member]['stars'])
             coders.append(c)
@@ -59,14 +61,24 @@ with open('{}_jsonData.json'.format(year)) as jsonDataFile:
     maxDay = max(sortedSL, key=lambda star : (star.day))
     print(maxDay.day)
     for d in range(1,maxDay.day+1):
+        star1Score = fullStarScore
+        star2Score = fullStarScore
         print("\n\n------------------")
         print(str.format("Report for Day {}",d))
-        print("------------------")
+        print("------------------") 
         lastStar = None
         for star in sortedSL:
             if star.day == d:
                 if(lastStar == None):
-                    print(str.format("{} - {}:{}",star.ts,star.name,star.part))
+                    print(str.format("{} - [+{} points] {}:{}",star.ts,star1Score,star.name,star.part))
+                    star1Score -= 1
                 else:
-                    print(str.format("{} - {}:{} (+{})",star.ts,star.name,star.part,star.ts - lastStar.ts))
+                    starScore = 0
+                    if(star.part == 1):
+                        starScore = star1Score
+                        star1Score -= 1
+                    else:
+                        starScore = star2Score
+                        star2Score -= 1
+                    print(str.format("{} - [+{} points] {}:{} (+{})",star.ts,starScore,star.name,star.part,star.ts - lastStar.ts))
                 lastStar = star
