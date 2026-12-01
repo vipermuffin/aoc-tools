@@ -1,0 +1,5 @@
+secrets.py
+*_jsonData.json
+*_results.txt
+__pycache__/
+.DS_Store
